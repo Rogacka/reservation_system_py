@@ -1,0 +1,57 @@
+{% extends "base.html"%}
+{% load static %}
+{% block content %}
+    {{ render_string }}
+    {% if request.user.is_authenticated %}
+
+        <h1>HELLO, {{user.username}}!</h1>
+    <div style="position: absolute; top: 170px; right: 5px; display: flex; align-items: center; justify-content: flex-end; gap: 15px;">
+        <h1>{{user.username}}</h1>
+        <a href="{% url 'profile_detail'%}">
+            <img src="{% static 'img/Account_logo_valid.png' %}"
+                alt="Profile"
+                style="width: 160px; height: 160px; border-radius: 50%; cursor: pointer; transition: opacity 0.3s;"
+                onmouseover="this.style.opacity='0.6'"
+                onmouseout="this.style.opacity='1'"
+            >
+
+        </a>
+    </div>
+   
+    {% else %}
+        <h1>HELLO, UNAUTHENTICATED USER!</h1>
+
+    {% endif %}
+    <div class="text-center mt-4">
+        <p class="big_text">Our hotel starts here</p>
+    </div>
+
+    <div class="stat_row">
+        <div class="stat_card">
+            <h1> {{ num_rooms }}+</h1>
+            <h1>Rooms</h1>
+        </div>
+
+        <div class="stat_card">
+            <h1> {{ num_booking }}+</h1>
+            <h1>Types</h1>     
+        </div>
+
+        <div class="stat_card">
+            <h1> {{ num_of_free_room }}+</h1>
+            <h1>Free now</h1>  
+        </div>
+
+
+    </div>
+
+
+    <p class="d-flex justify-content-center my-5 ">
+    <a href="{% url 'room_list'%}" class="btn home_button btn-lg me-5">Booking now</a>
+    <a href="{% url 'booking_types'%}" class="btn home_button btn-lg me-5">Room types</a>
+    
+    
+    </p>
+
+
+{% endblock %}
